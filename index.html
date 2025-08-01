@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BECARIO EXPRESS - Clase 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slide h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #87CEEB;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #98FB98;
+        }
+
+        .slide h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #FFA07A;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .slide ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #FFD700;
+        }
+
+        .bad-example {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #FF4444;
+        }
+
+        .good-example {
+            background: rgba(0, 255, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #44FF44;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .checklist {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .timeline-date {
+            background: #FFD700;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin-right: 15px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .cv-template {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .email-template {
+            background: rgba(135, 206, 235, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #87CEEB;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stats-box {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .red-flag {
+            background: rgba(255, 0, 0, 0.3);
+            border: 2px solid #FF4444;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .green-flag {
+            background: rgba(0, 255, 0, 0.3);
+            border: 2px solid #44FF44;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .intro-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-main {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #87CEEB;
+        }
+
+        .instructor {
+            font-size: 1.5rem;
+            color: #98FB98;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+            
+            .slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.6rem;
+            }
+            
+            .slide p, .slide li {
+                font-size: 1rem;
+            }
+            
+            .stats-box {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">50</span>
+        </div>
+
+        <!-- Slide 1: Título -->
+        <div class="slide active intro-slide">
+            <h1 class="title-main">🚀 BECARIO EXPRESS: 3 en 90</h1>
+            <h2 class="subtitle">Documentos que VENDEN: CV, Carta y Recomendaciones</h2>
+            <div class="highlight">
+                <p><span class="emoji">📅</span><strong>1 de Agosto 2025 | 6:00 PM | 75 minutos intensivos</strong></p>
+            </div>
+            <p class="instructor"><span class="emoji">👩‍🏫</span><strong>Ariana Renatta</strong> - 360+ estudiantes latinoamericanos becados exitosamente</p>
+        </div>
+
+        <!-- Slide 2: Bienvenida -->
+        <div class="slide">
+            <h1><span class="emoji">🔥</span>BIENVENIDOS A LA TRANSFORMACIÓN REAL</h1>
+            <p>¡Hola becarios! Espero que hayan completado su tarea de la Clase 1. <strong>Hoy NO es teoría. Hoy CREAMOS documentos ganadores en TIEMPO REAL.</strong></p>
+            
+            <div class="highlight">
+                <h3>Antes de empezar - CHECK OBLIGATORIO:</h3>
+                <div class="checklist">
+                    <p><input type="checkbox"> ¿Trajiste tus 3 becas seleccionadas con método ABC?</p>
+                    <p><input type="checkbox"> ¿Tienes CV actual en inglés (aunque sea imperfecto)?</p>
+                    <p><input type="checkbox"> ¿Escribiste tu historia en 3 párrafos?</p>
+                    <p><input type="checkbox"> ¿Contactaste a tus recomendadores?</p>
+                </div>
+            </div>
+            
+            <div class="bad-example">
+                <p><strong>Si NO completaste esto,</strong> puedes seguir la clase, pero no aprovecharás el 90% del contenido práctico de hoy.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Objetivo -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>OBJETIVO CLASE 2 (75 minutos)</h1>
+            
+            <div class="formula-box">
+                <h2>Al finalizar tendrás:</h2>
+            </div>
+            
+            <ul>
+                <li><span class="emoji">✅</span><strong>CV optimizado</strong> que pasa el filtro de 30 segundos</li>
+                <li><span class="emoji">✅</span><strong>Estructura de carta de motivación</strong> usando fórmula IMPACT probada</li>
+                <li><span class="emoji">✅</span><strong>Script para guiar</strong> a tus recomendadores</li>
+                <li><span class="emoji">✅</span><strong>Documentos 85% listos</strong> para enviar a tus becas específicas</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Bloque 1 Título -->
+        <div class="slide">
+            <h1><span class="emoji">📄</span>BLOQUE 1: CV que VENDE tu Historia en 30 Segundos</h1>
+            <div class="highlight">
+                <h2>25 minutos intensivos</h2>
+            </div>
+        </div>
+
+        <!-- Slide 5: La Realidad Brutal -->
+        <div class="slide">
+            <h1><span class="emoji">🚨</span>LA REALIDAD BRUTAL DE LOS CVs</h1>
+            
+            <div class="highlight">
+                <h3>Dato que cambiará tu vida:</h3>
+                <p>Los evaluadores de becas dan <strong>30 SEGUNDOS</strong> promedio a cada CV inicial. Si no los enganchas en esos 30 segundos, tu aplicación va al "NO" inmediatamente.</p>
+            </div>
+
+            <h3>¿Qué ven en esos 30 segundos?</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">3 seg</div>
+                    <div>Header y contacto</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">8 seg</div>
+                    <div>Professional Summary</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">5 seg</div>
+                    <div>Education</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">7 seg</div>
+                    <div>Experience títulos</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">4 seg</div>
+                    <div>Skills/Languages</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">3 seg</div>
+                    <div>Awards/Achievements</div>
+                </div>
+            </div>
+
+            <div class="red-flag">
+                <p><strong>¡STOP!</strong> Si algo no es INMEDIATAMENTE impresionante, lo saltan.</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Anatomía CV Ganador -->
+        <div class="slide">
+            <h1><span class="emoji">🏆</span>ANATOMÍA de un CV GANADOR</h1>
+            
+            <div class="highlight">
+                <h3>FORMATO GANADOR 2025 (Plantilla que uso con mis becados):</h3>
+            </div>
+
+            <div class="cv-template">
+[NOMBRE COMPLETO] - Scholarship Candidate<br>
+[Email profesional] | [LinkedIn] | [Ciudad, País] | [+57 300 123 4567]<br><br>
+
+<strong>PROFESSIONAL SUMMARY</strong> (3 líneas máximo)<br>
+[Area] specialist with [X] years experience in [expertise]. Led [specific impact with numbers]. Seeking [specific degree] to [specific goal with timeline].<br><br>
+
+<strong>EDUCATION</strong><br>
+Universidad [Nombre] | [City, Country] | [2020-2024]<br>
+Bachelor in [Area] | GPA: 8.9/10 (Top 5%) | IELTS: 7.5<br><br>
+
+<strong>PROFESSIONAL EXPERIENCE</strong><br>
+[Job Title] | [Organization] | [Dates]<br>
+• [Impact bullet with number]: Increased/Reduced/Implemented...<br>
+• [Responsibility bullet with scope]: Managed/Coordinated/Developed...<br>
+• [Achievement bullet with recognition]: Awarded/Selected/Recognized...<br><br>
+
+<strong>TECHNICAL SKILLS</strong><br>
+Programming: Python, R, Java | Software: AutoCAD, SPSS | Languages: Spanish (Native), English (Advanced C1)<br><br>
+
+<strong>AWARDS & RECOGNITIONS</strong><br>
+• [Award Name] - [Institution] ([Year])<br>
+• [Scholarship/Recognition] - [Organization] ([Year])
+            </div>
+        </div>
+
+        <!-- Slide 7: Header -->
+        <div class="slide">
+            <h1><span class="emoji">🔍</span>1. HEADER - Los 3 Segundos Decisivos</h1>
+            
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>MALO:</h3>
+                <div class="cv-template">
+Juan Pérez<br>
+juanperez@hotmail.com<br>
+Teléfono: 300-123-4567
+                </div>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>EXCELENTE:</h3>
+                <div class="cv-template">
+<strong>JUAN PÉREZ SILVA - Engineering Scholarship Candidate</strong><br>
+j.perez.engineering@gmail.com | linkedin.com/in/juanperezeng | Medellín, Colombia | +57 300-123-4567
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>Por qué funciona:</h3>
+                <ul>
+                    <li>"Scholarship Candidate" = les dice inmediatamente por qué está aquí</li>
+                    <li>Email profesional vs. hotmail de 2005</li>
+                    <li>LinkedIn muestra que eres profesional</li>
+                    <li>Formato internacional de teléfono</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Professional Summary -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>2. PROFESSIONAL SUMMARY - El Gancho de 8 Segundos</h1>
+            
+            <div class="formula-box">
+                <strong>Fórmula ganadora:</strong><br>
+                [Tu expertise] + [años experiencia/logro principal] + [área específica] + [impacto medible] + [objetivo específico de la beca]
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>GENÉRICO:</h3>
+                <p>"Estudiante de ingeniería con buenas calificaciones buscando oportunidades de desarrollo académico internacional."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ESPECÍFICO Y PODEROSO:</h3>
+                <p>"Environmental Engineer with 3+ years experience in water treatment solutions. Led community project providing clean water access to 500+ rural families, reducing waterborne diseases by 40%. Seeking Master's in Environmental Technology to scale sustainable water solutions across Latin America by 2027."</p>
+            </div>
+
+            <div class="highlight">
+                <h3>Elementos clave:</h3>
+                <ul>
+                    <li>Números específicos (3+ años, 500+ familias, 40%)</li>
+                    <li>Impacto social demostrable</li>
+                    <li>Objetivo claro y con timeline</li>
+                    <li>Conexión directa con la beca</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Education -->
+        <div class="slide">
+            <h1><span class="emoji">🎓</span>3. EDUCATION - Más que Solo Notas</h1>
+            
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>BÁSICO:</h3>
+                <div class="cv-template">
+Universidad Nacional de Colombia<br>
+Ingeniería Ambiental<br>
+2020-2024
+                </div>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ESTRATÉGICO:</h3>
+                <div class="cv-template">
+Universidad Nacional de Colombia | Bogotá, Colombia | 2020-2024<br>
+Bachelor in Environmental Engineering | GPA: 8.7/10 (Top 10% of class)<br>
+Thesis: "Sustainable Water Treatment Using Local Materials" | Advisor: Dr. María González<br>
+Relevant Coursework: Water Quality Management, Environmental Impact Assessment, Sustainable Development
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">💎</span>Tip GOLD:</h3>
+                <p>Si tu universidad no es internacionalmente conocida, agrega contexto:</p>
+                <div class="cv-template">
+Universidad Nacional de Colombia (Top public university in Colombia, QS Ranking: 259)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Experience -->
+        <div class="slide">
+            <h1><span class="emoji">💼</span>4. EXPERIENCE - El Arte de los BULLET POINTS</h1>
+            
+            <div class="formula-box">
+                <strong>Fórmula CAR (Context-Action-Result):</strong><br>
+                <strong>Context:</strong> ¿Qué situación/desafío?<br>
+                <strong>Action:</strong> ¿Qué hiciste específicamente?<br>
+                <strong>Result:</strong> ¿Qué lograste (con números)?
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>ABURRIDO:</h3>
+                <p>"Trabajé en una ONG ambiental ayudando a comunidades rurales"</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>PODEROSO:</h3>
+                <ul>
+                    <li>"Led water access project for 3 rural communities (1,200+ inhabitants), reducing water collection time from 4 hours to 30 minutes daily, improving school attendance by 35%"</li>
+                    <li>"Coordinated team of 15 volunteers and managed $25,000 budget, completing project 2 months ahead of schedule"</li>
+                    <li>"Designed low-cost filtration system using local materials, reducing implementation costs by 60% vs. traditional solutions"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11: Skills -->
+        <div class="slide">
+            <h1><span class="emoji">🛠️</span>5. SKILLS - Estratégicos y Verificables</h1>
+            
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>VAGO:</h3>
+                <div class="cv-template">
+Skills: Liderazgo, Trabajo en equipo, Comunicación<br>
+Languages: Español, Inglés
+                </div>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ESPECÍFICO:</h3>
+                <div class="cv-template">
+<strong>TECHNICAL SKILLS</strong><br>
+Programming: Python (3+ years), R (data analysis), MATLAB (environmental modeling)<br>
+Software: AutoCAD (infrastructure design), ArcGIS (environmental mapping), SPSS (statistical analysis)<br>
+Certifications: Google Data Analytics Certificate (2024), Environmental Impact Assessment (SENA, 2023)<br><br>
+
+<strong>LANGUAGES</strong><br>
+Spanish (Native) | English (Advanced C1 - IELTS 7.5) | Portuguese (Intermediate B2 - Conversational)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Personalización por Tipo de Beca -->
+        <div class="slide">
+            <h1><span class="emoji">💎</span>PERSONALIZACIÓN por TIPO DE BECA</h1>
+            
+            <div class="highlight">
+                <h3><span class="emoji">🏛️</span>Para BECAS GUBERNAMENTALES (Chevening, Australia Awards):</h3>
+                <ul>
+                    <li>Enfatiza <strong>LIDERAZGO</strong> y plan de retorno al país</li>
+                    <li>Usa palabras como: "leadership," "impact," "development," "policy"</li>
+                    <li>Incluye experiencia en organizaciones nacionales/gubernamentales</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🎓</span>Para BECAS UNIVERSITARIAS (Knight-Hennessy, Lester B. Pearson):</h3>
+                <ul>
+                    <li>Enfatiza <strong>EXCELENCIA ACADÉMICA</strong> y potencial investigativo</li>
+                    <li>Usa palabras como: "research," "academic excellence," "innovation," "scholarship"</li>
+                    <li>Destaca GPA, proyectos académicos, publicaciones</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🌱</span>Para BECAS DE FUNDACIÓN (Heinrich Böll, Rosa Luxemburgo):</h3>
+                <ul>
+                    <li>Enfatiza <strong>VALORES</strong> y compromiso social específico</li>
+                    <li>Usa SUS palabras exactas de la misión</li>
+                    <li>Conecta cada experiencia con sus valores centrales</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13: Errores Fatales -->
+        <div class="slide">
+            <h1><span class="emoji">🚫</span>ERRORES FATALES que ELIMINAN tu CV</h1>
+            
+            <div class="red-flag">
+                <h3>Errores que debes evitar SIEMPRE:</h3>
+                <ul>
+                    <li><span class="emoji">❌</span>Email no profesional: juanperez123@hotmail.com</li>
+                    <li><span class="emoji">❌</span>Foto personal: Nunca pongas foto a menos que lo pidan específicamente</li>
+                    <li><span class="emoji">❌</span>Información irrelevante: "Hobbies: Ver Netflix"</li>
+                    <li><span class="emoji">❌</span>Fechas desactualizadas: CV de 2022 aplicando en 2025</li>
+                    <li><span class="emoji">❌</span>Typos y errores: Un solo error = aplicación eliminada</li>
+                    <li><span class="emoji">❌</span>Formato inconsistente: Diferentes fuentes, espaciados, estilos</li>
+                    <li><span class="emoji">❌</span>Demasiado largo: Más de 2 páginas para estudiantes</li>
+                    <li><span class="emoji">❌</span>Sin números: Experiencias sin impacto medible</li>
+                    <li><span class="emoji">❌</span>Muy genérico: El mismo CV para todas las becas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Bloque 2 Título -->
+        <div class="slide">
+            <h1><span class="emoji">✍️</span>BLOQUE 2: Fórmula IMPACT para Cartas IRRESISTIBLES</h1>
+            <div class="highlight">
+                <h2>25 minutos intensivos</h2>
+            </div>
+        </div>
+
+        <!-- Slide 15: Fórmula IMPACT -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>La Fórmula IMPACT que cambió TODO</h1>
+            
+            <p>Después de analizar 1000+ cartas ganadoras, descubrí que <strong>TODAS</strong> siguen esta estructura:</p>
+
+            <div class="formula-box">
+                <strong>I</strong> - Introduction magnética (Hook de 30 palabras)<br>
+                <strong>M</strong> - Motivation específica (Por qué ESTA beca/universidad)<br>
+                <strong>P</strong> - Profile único (Tu historia diferenciadora)<br>
+                <strong>A</strong> - Alignment perfecto (Cómo conectas con su misión)<br>
+                <strong>C</strong> - Contribution futura (Qué darás de vuelta)<br>
+                <strong>T</strong> - Timeline y llamada a la acción
+            </div>
+        </div>
+
+        <!-- Slide 16: I - Introduction -->
+        <div class="slide">
+            <h1><span class="emoji">🔥</span>I - INTRODUCTION Magnética</h1>
+            
+            <div class="highlight">
+                <h3>Tu primera frase determina si siguen leyendo o no.</h3>
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>ABURRIDO (80% usa esto):</h3>
+                <p>"I am writing to apply for the Chevening Scholarship because I am passionate about environmental protection and want to study in the UK."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>MAGNÉTICO:</h3>
+                <p>"When I watched 200 families in my rural Colombian community celebrate their first day of clean water access, I realized that engineering is not about technology—it's about transforming lives at scale."</p>
+            </div>
+
+            <div class="highlight">
+                <h3>Fórmulas ganadoras para empezar:</h3>
+                <ul>
+                    <li><strong>La Transformación:</strong> "When I [moment of realization], I understood that [your mission]"</li>
+                    <li><strong>El Impacto:</strong> "After [specific achievement with number], I realized that [deeper truth]"</li>
+                    <li><strong>El Contraste:</strong> "While most [your field] focus on [common approach], I discovered that [your unique approach]"</li>
+                    <li><strong>La Visión:</strong> "By 2030, I envision [specific future], and the [scholarship name] is the catalyst that will make this vision reality"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 17: M - Motivation -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>M - MOTIVATION Específica</h1>
+            
+            <div class="highlight">
+                <h3>NO basta con decir por qué quieres estudiar. Debes explicar por qué ESTA beca específica es la única opción.</h3>
+            </div>
+
+            <div class="highlight">
+                <h3>Elementos obligatorios:</h3>
+                <ul>
+                    <li>Por qué esta universidad específica (no "es prestigiosa")</li>
+                    <li>Por qué este programa específico (no "me gusta el área")</li>
+                    <li>Por qué AHORA es el momento perfecto</li>
+                    <li>Cómo se conecta con tu plan de vida específico</li>
+                </ul>
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>GENÉRICO:</h3>
+                <p>"I want to study at Oxford University because it is one of the best universities in the world and will provide me with excellent education."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ESPECÍFICO:</h3>
+                <p>"Oxford's Environmental Change Institute, led by Professor Sarah Johnson whose groundbreaking research on community-based water management directly aligns with my Colombian rural experience, offers the only Master's program globally that combines technical innovation with grassroots implementation strategies—exactly what I need to scale my water access solutions from 500 to 50,000 families by 2028."</p>
+            </div>
+
+            <div class="highlight">
+                <h3>Research que DEBES hacer:</h3>
+                <ul>
+                    <li>Nombres específicos de profesores y sus investigaciones</li>
+                    <li>Programas/centros específicos dentro de la universidad</li>
+                    <li>Metodologías/enfoques únicos de ese programa</li>
+                    <li>Cómo su enfoque específico resuelve TU desafío específico</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 18: P - Profile -->
+        <div class="slide">
+            <h1><span class="emoji">💎</span>P - PROFILE Único</h1>
+            
+            <div class="highlight">
+                <h3>Aquí cuentas tu historia diferenciadora. No solo QUÉ hiciste, sino CÓMO eso te transformó.</h3>
+            </div>
+
+            <div class="formula-box">
+                <strong>Estructura storytelling:</strong><br>
+                1. Contexto/desafío inicial<br>
+                2. Acciones específicas que tomaste<br>
+                3. Obstáculos que superaste<br>
+                4. Resultados/impacto logrado<br>
+                5. Lección/transformación personal
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>LISTA DE LOGROS:</h3>
+                <p>"I have worked in environmental projects, led student organizations, and maintained excellent grades. I also speak three languages and have volunteered in my community."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>HISTORIA TRANSFORMADORA:</h3>
+                <p>"Growing up in rural Nariño, where my grandmother walked 4 hours daily for water, I initially pursued engineering thinking technology alone could solve poverty. However, after my first community project failed despite perfect technical design—because I hadn't involved local women in the planning—I learned that sustainable solutions require cultural intelligence, not just technical expertise. This humbling experience led me to develop a participatory methodology that has since achieved 95% project adoption rates across 12 communities, compared to the 40% regional average. This journey taught me that the most sophisticated technology is worthless without deep community trust and ownership."</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: A - Alignment -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>A - ALIGNMENT Perfecto</h1>
+            
+            <div class="highlight">
+                <h3>Demuestra que entiendes EXACTAMENTE qué buscan y por qué eres la respuesta perfecta.</h3>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🇬🇧</span>CHEVENING (Liderazgo y Desarrollo):</h3>
+                <p>"Chevening's mission to develop global leaders who will positively impact their countries aligns perfectly with my commitment to scaling water solutions across Colombia's rural regions. My track record of training 45 local technicians who now maintain water systems independently demonstrates the sustainable leadership approach Chevening champions—empowering local capacity rather than creating dependency."</p>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🌱</span>HEINRICH BÖLL (Valores Verdes):</h3>
+                <p>"Heinrich Böll Foundation's dedication to ecological sustainability and grassroots democracy resonates deeply with my approach to environmental challenges. Like the Foundation's belief that environmental protection must be community-driven, my projects succeed because they emerge from local needs rather than imposed solutions. My work empowering indigenous communities to manage their water resources embodies the Foundation's principle that environmental justice and social justice are inseparable."</p>
+            </div>
+
+            <div class="formula-box">
+                <strong>Palabras clave por beca:</strong><br>
+                <strong>Chevening:</strong> leadership, influence, network, future leaders, positive impact, country development<br>
+                <strong>Gates Cambridge:</strong> improving lives of others, outstanding intellectual ability, leadership capacity, commitment to service<br>
+                <strong>Knight-Hennessy:</strong> independent thinkers, purposeful leaders, knight-errant spirit, changing the world
+            </div>
+        </div>
+
+        <!-- Slide 20: C - Contribution -->
+        <div class="slide">
+            <h1><span class="emoji">🚀</span>C - CONTRIBUTION Futura</h1>
+            
+            <div class="highlight">
+                <h3>No hables solo de lo que obtendrás. Habla de lo que DARÁS.</h3>
+            </div>
+
+            <div class="formula-box">
+                <strong>Estructura:</strong><br>
+                1. Contribución inmediata durante los estudios<br>
+                2. Contribución a mediano plazo (2-5 años)<br>
+                3. Contribución a largo plazo (5-10 años)<br>
+                4. Legado específico que quieres dejar
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>ENFOQUE EN RECIBIR:</h3>
+                <p>"This scholarship will help me gain knowledge and skills to improve my career prospects and contribute to my country's development."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>ENFOQUE EN DAR:</h3>
+                <p>"During my Master's, I will contribute Oxford's Environmental Change Institute by sharing my community-based methodology, potentially influencing how future development projects approach rural engagement. Upon returning to Colombia in 2026, I will establish the Centro de Innovación Rural Sostenible, training 500 community leaders annually in participatory water management. By 2030, this model will be replicated across Latin America through partnerships with organizations like WaterAid and the Inter-American Development Bank. My ultimate contribution: transforming how development organizations approach rural infrastructure, ensuring solutions are not just technically sound but culturally sustainable."</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: T - Timeline -->
+        <div class="slide">
+            <h1><span class="emoji">⏰</span>T - TIMELINE y Llamada a la Acción</h1>
+            
+            <div class="highlight">
+                <h3>Termina con convicción y timeline específico.</h3>
+            </div>
+
+            <div class="bad-example">
+                <h3><span class="emoji">❌</span>DÉBIL:</h3>
+                <p>"I hope you will consider my application. Thank you for your time."</p>
+            </div>
+
+            <div class="good-example">
+                <h3><span class="emoji">✅</span>PODEROSO:</h3>
+                <p>"I am ready to begin this transformative journey in September 2026. With your support through the Chevening Scholarship, I will return to Colombia in 2027 equipped to scale water access solutions to 50,000 families by 2030. I am committed to the Chevening alumni network and to mentoring future scholars, ensuring this investment multiplies exponentially. I look forward to contributing to the scholarship's legacy of developing leaders who create lasting positive change."</p>
+            </div>
+        </div>
+
+        <!-- Slide 22: Longitud por Tipo -->
+        <div class="slide">
+            <h1><span class="emoji">📏</span>LONGITUD por Tipo de Beca</h1>
+            
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">800-1000</div>
+                    <div class="stat-label">palabras<br>Becas Gubernamentales<br>(más detalle sobre plan de retorno)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">600-800</div>
+                    <div class="stat-label">palabras<br>Becas Universitarias<br>(más enfoque académico)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">700-900</div>
+                    <div class="stat-label">palabras<br>Becas de Fundación<br>(más énfasis en valores y alignment)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23: Bloque 3 Título -->
+        <div class="slide">
+            <h1><span class="emoji">🤝</span>BLOQUE 3: Cartas de Recomendación PODEROSAS</h1>
+            <div class="highlight">
+                <h2>15 minutos intensivos</h2>
+            </div>
+        </div>
+
+        <!-- Slide 24: La Verdad sobre Recomendaciones -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>LA VERDAD sobre las Recomendaciones</h1>
+            
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">70%</div>
+                    <div class="stat-label">de cartas son genéricas<br>y NO agregan valor</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">que sí está bien hecho<br>puede ser EL factor decisivo</div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h2>Tu trabajo es GUIAR a tus recomendadores para escribir cartas poderosas.</h2>
+            </div>
+        </div>
+
+        <!-- Slide 25: Selección Estratégica -->
+        <div class="slide">
+            <h1><span class="emoji">👥</span>SELECCIÓN Estratégica de Recomendadores</h1>
+            
+            <div class="formula-box">
+                <strong>La Fórmula Perfecta:</strong><br><br>
+                <strong>1. Recomendador Académico:</strong> Profesor que conoce tu desempeño intelectual<br>
+                <strong>2. Recomendador Profesional:</strong> Jefe/supervisor que conoce tu impacto laboral<br>
+                <strong>3. Recomendador de Liderazgo:</strong> Alguien que conoce tu impacto social/comunitario
+            </div>
+
+            <div class="red-flag">
+                <h3><span class="emoji">❌</span>ERRORES COMUNES:</h3>
+                <ul>
+                    <li>Elegir por "prestigio" (rector que no te conoce)</li>
+                    <li>Elegir solo académicos (para becas que valoran liderazgo)</li>
+                    <li>Elegir familiares o amigos</li>
+                    <li>No dar tiempo suficiente (menos de 3 semanas)</li>
+                </ul>
+            </div>
+
+            <div class="green-flag">
+                <h3><span class="emoji">✅</span>PERFIL IDEAL:</h3>
+                <ul>
+                    <li>Te conoce personal y profesionalmente (mínimo 1 año)</li>
+                    <li>Ha visto tu trabajo/impacto directamente</li>
+                    <li>Puede dar ejemplos específicos con números</li>
+                    <li>Escribe bien en inglés o puede pagar traducción profesional</li>
+                    <li>Es confiable con deadlines</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 26: Script de Contacto -->
+        <div class="slide">
+            <h1><span class="emoji">💬</span>SCRIPT de Contacto Inicial</h1>
+            
+            <div class="email-template">
+                <strong>Subject:</strong> Request for Letter of Recommendation - [Your Name] - [Scholarship Name]<br><br>
+
+                <strong>Dear [Dr./Prof./Name],</strong><br><br>
+
+                I hope this email finds you well. I am writing to request your support with a letter of recommendation for my application to the [Scholarship Name] for [specific program] at [University].<br><br>
+
+                As you know from our work together on [specific project/class], I am passionate about [your area] and committed to [your mission]. This scholarship represents a crucial step toward my goal of [specific objective with timeline].<br><br>
+
+                I would be honored to have your recommendation because [specific reason why their perspective matters]. The application deadline is [date], and I would need the letter by [date - give 2 weeks buffer].<br><br>
+
+                To make this process easier for you, I have prepared:<br>
+                • Draft letter outline based on what I believe you could highlight<br>
+                • Detailed information about the scholarship and what they seek<br>
+                • My updated CV and personal statement<br>
+                • Specific examples of our work together with dates and outcomes<br><br>
+
+                Would you be available for a brief 15-minute call this week to discuss this request?<br><br>
+
+                Best regards,<br>
+                [Your full name]
+            </div>
+        </div>
+
+        <!-- Slide 27: Package Completo -->
+        <div class="slide">
+            <h1><span class="emoji">📋</span>PACKAGE Completo para Recomendadores</h1>
+            
+            <div class="highlight">
+                <h3>Créales un documento con TODA la información que necesitan:</h3>
+            </div>
+
+            <div class="cv-template" style="font-size: 0.8rem;">
+                <strong>RECOMMENDATION LETTER GUIDE</strong><br>
+                [Scholarship Name] Application - [Your Name]<br><br>
+
+                <strong>BASIC INFORMATION:</strong><br>
+                • Scholarship: [Name and brief description]<br>
+                • Deadline: [Date] (I need your letter by [earlier date])<br>
+                • Length: 1-2 pages, business letter format<br><br>
+
+                <strong>WHAT THEY SEEK:</strong><br>
+                • [Criterion 1 with description]<br>
+                • [Criterion 2 with description]<br>
+                • [Criterion 3 with description]<br><br>
+
+                <strong>SUGGESTED STRUCTURE:</strong><br>
+                Paragraph 1: How you know me, context of relationship<br>
+                Paragraph 2: [Specific example with numbers/outcomes]<br>
+                Paragraph 3: [Another specific example, different skill area]<br>
+                Paragraph 4: Personal qualities/character traits with examples<br>
+                Paragraph 5: Strong endorsement and confidence in my future success<br><br>
+
+                <strong>SPECIFIC EXAMPLES TO CONSIDER:</strong><br>
+                • [Example 1 with context, action, result]<br>
+                • [Example 2 with context, action, result]<br>
+                • [Example 3 with context, action, result]
+            </div>
+        </div>
+
+        <!-- Slide 28: Seguimiento -->
+        <div class="slide">
+            <h1><span class="emoji">🚨</span>SEGUIMIENTO sin ser Pesado</h1>
+            
+            <div class="timeline">
+                <h3>Timeline de seguimiento:</h3>
+                <div class="timeline-item">
+                    <div class="timeline-date">Semana 1</div>
+                    <div>Envío inicial con toda la información</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Semana 2</div>
+                    <div>Check-in amigable: "¿Tienes todo lo que necesitas?"</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1 semana antes</div>
+                    <div>Recordatorio gentil con nueva deadline si es necesario</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">3 días antes</div>
+                    <div>Mensaje final de urgencia (solo si no han confirmado)</div>
+                </div>
+            </div>
+
+            <div class="email-template" style="font-size: 0.9rem;">
+                <strong>Check-in Semana 2:</strong><br>
+                <strong>Subject:</strong> Quick Check-in - Recommendation Letter for [Scholarship]<br><br>
+
+                Hi [Name],<br><br>
+
+                I hope you're doing well. I wanted to quickly check if you received all the materials I sent for the recommendation letter and if you need any additional information from me.<br><br>
+
+                No pressure on timeline - just want to make sure you have everything you need to write the strongest letter possible.<br><br>
+
+                Thanks again for your support!<br><br>
+
+                Best,<br>
+                [Your name]
+            </div>
+        </div>
+
+        <!-- Slide 29: Plan B y C -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>Plan B y Plan C</h1>
+            
+            <div class="highlight">
+                <h2>SIEMPRE ten backup options:</h2>
+            </div>
+
+            <div class="formula-box">
+                <strong>Plan A:</strong> Recomendadores ideales (los que realmente quieres)<br>
+                <strong>Plan B:</strong> Recomendadores buenos (sólidos pero segunda opción)<br>
+                <strong>Plan C:</strong> Recomendadores de emergencia (pueden escribir algo decente rápido)
+            </div>
+
+            <div class="highlight">
+                <h3>Si alguien cancela último momento:</h3>
+                <ul>
+                    <li><span class="emoji">✅</span>No entres en pánico</li>
+                    <li><span class="emoji">✅</span>Contacta inmediatamente Plan B</li>
+                    <li><span class="emoji">✅</span>Ofrece escribir draft completo si están dispuestos a firmar</li>
+                    <li><span class="emoji">✅</span>Da contexto de urgencia pero no culpes a nadie</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 30: Bloque 4 Título -->
+        <div class="slide">
+            <h1><span class="emoji">🛠️</span>BLOQUE 4: Sesión de Creación EN VIVO</h1>
+            <div class="highlight">
+                <h2>10 minutos intensivos</h2>
+            </div>
+        </div>
+
+        <!-- Slide 31: Optimización en Tiempo Real -->
+        <div class="slide">
+            <h1><span class="emoji">🔥</span>OPTIMIZACIÓN EN TIEMPO REAL</h1>
+            
+            <div class="highlight">
+                <h3>Vamos a trabajar con ejemplos reales de participantes:</h3>
+            </div>
+
+            <ul>
+                <li><span class="emoji">📝</span><strong>Revisión de CV:</strong> Tomo 1 CV de voluntarios y lo mejoramos en vivo a quien lo envíe primero a <strong>arianarenatta2024@gmail.com</strong></li>
+                <li><span class="emoji">✍️</span><strong>Carta de motivación:</strong> Tomo 1 carta de voluntario - Creamos introducción magnética usando fórmula IMPACT</li>
+                <li><span class="emoji">🔧</span><strong>Troubleshooting:</strong> Resolvemos problemas específicos de participantes</li>
+            </ul>
+
+            <div class="highlight">
+                <h3>Si quieres que revise tu CV/carta en vivo:</h3>
+                <ul>
+                    <li>Mándalo al correo <strong>AHORA</strong></li>
+                    <li>Máximo 2 páginas CV</li>
+                    <li>Solo introduction de carta (primer párrafo)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 32: Checklist Final -->
+        <div class="slide">
+            <h1><span class="emoji">✅</span>CHECKLIST Final - Documentos LISTOS</h1>
+            
+            <div class="checklist">
+                <h3><span class="emoji">📄</span>CV OPTIMIZADO:</h3>
+                <p><input type="checkbox"> Header profesional con "Scholarship Candidate"</p>
+                <p><input type="checkbox"> Professional Summary con números e impacto específico</p>
+                <p><input type="checkbox"> Education con GPA y contexto relevante</p>
+                <p><input type="checkbox"> Experience con bullet points usando fórmula CAR</p>
+                <p><input type="checkbox"> Skills técnicos específicos y verificables</p>
+                <p><input type="checkbox"> Awards/recognitions con fechas y contexto</p>
+                <p><input type="checkbox"> Formato consistente y error-free</p>
+                <p><input type="checkbox"> Personalizado para tipo de beca específica</p>
+                <p><input type="checkbox"> Máximo 2 páginas</p>
+                <p><input type="checkbox"> PDF con nombre profesional: "FirstName_LastName_CV_2025.pdf"</p>
+            </div>
+        </div>
+
+        <!-- Slide 33: Checklist Carta -->
+        <div class="slide">
+            <h1><span class="emoji">✅</span>CHECKLIST - Carta de Motivación</h1>
+            
+            <div class="checklist">
+                <h3><span class="emoji">✍️</span>CARTA DE MOTIVACIÓN:</h3>
+                <p><input type="checkbox"> Introduction magnética que engancha en 30 palabras</p>
+                <p><input type="checkbox"> Motivation específica con research profundo de la universidad/programa</p>
+                <p><input type="checkbox"> Profile con historia transformadora usando storytelling</p>
+                <p><input type="checkbox"> Alignment perfecto usando sus palabras exactas</p>
+                <p><input type="checkbox"> Contribution específica con timeline y números</p>
+                <p><input type="checkbox"> Timeline y llamada a la acción convincente</p>
+                <p><input type="checkbox"> Longitud apropiada para tipo de beca</p>
+                <p><input type="checkbox"> Sin typos ni errores gramaticales</p>
+                <p><input type="checkbox"> Transiciones fluidas entre párrafos</p>
+                <p><input type="checkbox"> Tono profesional pero personal</p>
+            </div>
+        </div>
+
+        <!-- Slide 34: Checklist Recomendaciones -->
+        <div class="slide">
+            <h1><span class="emoji">✅</span>CHECKLIST - Recomendaciones</h1>
+            
+            <div class="checklist">
+                <h3><span class="emoji">🤝</span>RECOMENDACIONES:</h3>
+                <p><input type="checkbox"> 3 recomendadores contactados con 3+ semanas de anticipación</p>
+                <p><input type="checkbox"> Package completo enviado a cada recomendador</p>
+                <p><input type="checkbox"> Confirmación de disponibilidad y deadline</p>
+                <p><input type="checkbox"> Plan B identificado para cada recomendador</p>
+                <p><input type="checkbox"> Timeline de seguimiento establecido</p>
+                <p><input type="checkbox"> Instrucciones específicas de submisión proporcionadas</p>
+            </div>
+        </div>
+
+        <!-- Slide 35: Bonus Exclusivo -->
+        <div class="slide">
+            <h1><span class="emoji">🎁</span>BONUS EXCLUSIVO - Solo para Asistentes</h1>
+            
+            <div class="highlight">
+                <h2><span class="emoji">📁</span>MEGA-PACK para quien se una al acompañamiento</h2>
+                <p>donde te ayudo a aplicar a 3 becas en 90 días con <strong>75% de alumnos que han llevado ganan ya están en el extranjero</strong>… <strong>BECAS ELITE VIP</strong></p>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Ejemplos de Documentos Ganadores</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">CVs ganadores por área</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">cartas exitosas por tipo</div>
+                </div>
+            </div>
+
+            <ul>
+                <li><span class="emoji">🧮</span><strong>Calculadora de Optimización:</strong> Herramienta que evalúa la fuerza de tu CV (0-100 puntos)</li>
+                <li><span class="emoji">📞</span><strong>Contactos Directos:</strong> Emails específicos de oficinas de admisión por universidad</li>
+                <li><span class="emoji">📝</span><strong>Templates editables</strong> en Word con instrucciones específicas</li>
+            </ul>
+        </div>
+
+        <!-- Slide 36: Próximos Pasos -->
+        <div class="slide">
+            <h1><span class="emoji">🚀</span>PRÓXIMOS PASOS INMEDIATOS</h1>
+            
+            <div class="timeline">
+                <h3><span class="emoji">📅</span>TU AGENDA ESTA SEMANA (2-8 agosto):</h3>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Lunes 2</div>
+                    <div>Optimizar CV usando formato y tips de hoy + Comenzar research específico para carta</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Martes 3</div>
+                    <div>Escribir introduction magnética usando fórmula IMPACT + Confirmar recomendadores</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Miércoles 4</div>
+                    <div>Completar primer borrador completo de carta + Enviar package a recomendadores</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Jueves 5</div>
+                    <div>Revisar y pulir CV final + Comenzar segunda carta (para segunda beca)</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Viernes 6</div>
+                    <div>Finalizar documentos para primera aplicación + Preparar timeline siguiente</div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Fin de semana</div>
+                    <div>Revisión final con amigos/mentores + Preparación mental para inicio aplicaciones</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 37: Métricas de Éxito -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>MÉTRICAS DE ÉXITO - Semana 2</h1>
+            
+            <div class="checklist">
+                <h3>Para el 8 de agosto DEBES tener:</h3>
+                <p><input type="checkbox"> CV optimizado y finalizado (versus genérico anterior)</p>
+                <p><input type="checkbox"> Primer borrador carta de motivación con fórmula IMPACT</p>
+                <p><input type="checkbox"> 3 recomendadores confirmados con materials enviados</p>
+                <p><input type="checkbox"> Research completo de primera beca target</p>
+                <p><input type="checkbox"> Timeline específico de aplicación establecido</p>
+            </div>
+
+            <div class="red-flag">
+                <h3><strong>Si NO tienes estos 5 elementos para el 8 de agosto, no estás listo para aplicar exitosamente.</strong></h3>
+            </div>
+        </div>
+
+        <!-- Slide 38: Vista Previa Clase 3 -->
+        <div class="slide">
+            <h1><span class="emoji">👀</span>VISTA PREVIA: Clase 3 (13 agosto)</h1>
+            
+            <div class="highlight">
+                <h2><span class="emoji">🚀</span>"Postulación Inteligente: Cómo Aplicar a 3 Becas en Paralelo"</h2>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🎯</span>Estrategia de Paralelización Inteligente</h3>
+                <ul>
+                    <li>Cómo reutilizar 80% de documentos entre becas sin perder calidad</li>
+                    <li>Timeline optimizado para aplicar a 3 becas sin volverse loco</li>
+                    <li>Método de priorización cuando los deadlines se solapan</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">📋</span>Sistemas de Organización Profesional</h3>
+                <ul>
+                    <li>Spreadsheet master con tracking de todas las becas</li>
+                    <li>Sistema de carpetas y naming conventions profesional</li>
+                    <li>Backup plans para cada etapa crítica</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">⚡</span>Sesión de Aplicación EN VIVO</h3>
+                <ul>
+                    <li>Completaremos aplicación real de principio a fin</li>
+                    <li>Troubleshooting de problemas técnicos comunes</li>
+                    <li>Q&A específico sobre tus becas seleccionadas</li>
+                    <li>Simulacro de deadline pressure con técnicas de manejo de estrés</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 39: Mensaje de Cierre -->
+        <div class="slide">
+            <h1><span class="emoji">💪</span>MENSAJE DE CIERRE: La Diferencia Entre Hacer y LOGRAR</h1>
+            
+            <div class="highlight">
+                <h2><span class="emoji">🔥</span>La Realidad del Progreso Real</h2>
+                <p>Hoy hemos cubierto técnicas que el 95% de aplicantes nunca aprende. Pero técnicas sin ACCIÓN son solo información bonita.</p>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">GANADORES</div>
+                    <div class="stat-label">No esperaron documentos "perfectos"<br>Empezaron con "buenos" y mejoraron</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">PERDEDORES</div>
+                    <div class="stat-label">Siguen "perfeccionando" documentos<br>que nunca envían</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 40: Decisión Crítica -->
+        <div class="slide">
+            <h1><span class="emoji">🎯</span>Tu Decisión CRÍTICA Esta Semana</h1>
+            
+            <div class="green-flag">
+                <h3><span class="emoji">🏆</span>Camino del GANADOR (5%):</h3>
+                <ul>
+                    <li>Optimiza CV HOY usando técnicas aprendidas</li>
+                    <li>Escribe primera versión de carta MAÑANA</li>
+                    <li>Envía package a recomendadores MIÉRCOLES</li>
+                    <li>Tiene documentos 80% listos para VIERNES</li>
+                    <li>APLICA a primera beca la próxima semana</li>
+                </ul>
+            </div>
+
+            <div class="red-flag">
+                <h3><span class="emoji">❌</span>Camino del PERDEDOR (95%):</h3>
+                <ul>
+                    <li>"Voy a empezar el próximo fin de semana"</li>
+                    <li>"Necesito investigar un poco más"</li>
+                    <li>"Cuando tenga tiempo voy a sentarme a escribir"</li>
+                    <li>"Los documentos tienen que estar perfectos"</li>
+                    <li>Pierde deadlines porque "no estaba listo"</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 41: Poder de Acción Imperfecta -->
+        <div class="slide">
+            <h1><span class="emoji">🚀</span>EL PODER de la ACCIÓN IMPERFECTA</h1>
+            
+            <div class="highlight">
+                <h2>Verdad brutal:</h2>
+                <p>Una aplicación enviada con documentos "buenos" tiene infinitamente más probabilidades de ganar que documentos "perfectos" que nunca se envían.</p>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🌟</span>Mis becados más exitosos:</h3>
+                <ul>
+                    <li><strong>Andrea (Chile - Rhodes Oxford):</strong> Su primer CV tenía 3 typos. Lo corrigió y aplicó. Ganó £200,000.</li>
+                    <li><strong>Miguel (Guatemala - Lester B. Pearson):</strong> Su carta original era 60% genérica. La mejoró iterativamente. Ganó CAD$280,000.</li>
+                    <li><strong>Elena (Ecuador - Heinrich Böll):</strong> Cambió de beca target 2 semanas antes del deadline. Adaptó documentos rápidamente. Ganó €30,600.</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <strong>El patrón:</strong> Todos ACTUARON con imperfección y mejoraron sobre la marcha.
+            </div>
+        </div>
+
+        <!-- Slide 42: Métricas de Progreso -->
+        <div class="slide">
+            <h1><span class="emoji">📊</span>TUS MÉTRICAS DE PROGRESO</h1>
+            
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">ANTES</div>
+                    <div class="stat-label">❌ CV genérico<br>❌ Sin estructura<br>❌ Sin estrategia<br>❌ Sin cronograma</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">AHORA</div>
+                    <div class="stat-label">✅ Formato probado<br>✅ Fórmula IMPACT<br>✅ Sistema completo<br>✅ Timeline específico</div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h2><span class="emoji">📈</span>TU TRANSFORMACIÓN EN NÚMEROS</h2>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">12%</div>
+                    <div class="stat-label">Probabilidad ANTES<br>(promedio estudiantes sin estrategia)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Probabilidad AHORA<br>(con documentos optimizados + método ABC)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">7x</div>
+                    <div class="stat-label">MÁS probabilidad<br>de ganar una beca internacional</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 43: Reto Final -->
+        <div class="slide">
+            <h1><span class="emoji">🔥</span>RETO FINAL DE LA SEMANA</h1>
+            
+            <div class="highlight">
+                <h2><span class="emoji">⚡</span>LA PRUEBA DE FUEGO</h2>
+                <p><strong>HABRÁ UN ACOMPAÑAMIENTO GRATIS PARA 1 GANADOR… EL QUE MEJOR ALINEE SUS DOCUMENTOS CON LAS BECAS QUE ELIGIÓ</strong></p>
+            </div>
+
+            <div class="highlight">
+                <h3>Para el 8 de agosto DEBES enviarme por email:</h3>
+                <ul>
+                    <li><span class="emoji">📄</span>Tu CV optimizado usando técnicas de hoy</li>
+                    <li><span class="emoji">✍️</span>Primer párrafo (introduction) de tu carta usando fórmula IMPACT</li>
+                    <li><span class="emoji">🤝</span>Confirmación de que contactaste a tus 3 recomendadores</li>
+                </ul>
+            </div>
+
+            <div class="email-template">
+                <strong>📧 Email para envío:</strong><br>
+                <strong>Subject:</strong> Ariana Renatta - Documentos Clase 2 - Becario Express<br>
+                <strong>A:</strong> arianarenatta2024@gmail.com<br><br>
+
+                <strong>Incluye:</strong><br>
+                • CV optimizado (PDF)<br>
+                • Introduction de carta (máximo 100 palabras)<br>
+                • Status de recomendadores (Confirmado/Pendiente/Plan B)
+            </div>
+        </div>
+
+        <!-- Slide 44: Reconocimiento Especial -->
+        <div class="slide">
+            <h1><span class="emoji">🏆</span>RECONOCIMIENTO ESPECIAL</h1>
+            
+            <div class="highlight">
+                <h2>Los primeros 10 en enviar documentos completos recibirán:</h2>
+                <ul>
+                    <li><span class="emoji">📝</span>Template personalizado para su área específica</li>
+                    <li><span class="emoji">🎯</span>Doble chance en: <strong>ACOMPAÑAMIENTO GRATIS PARA 1 GANADOR</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 45: Sesión de Preguntas -->
+        <div class="slide">
+            <h1><span class="emoji">❓</span>SESIÓN DE PREGUNTAS - 15 Minutos</h1>
+            
+            <div class="green-flag">
+                <h3><span class="emoji">💬</span>Preguntas que SÍ puedo responder HOY:</h3>
+                <ul>
+                    <li><strong>Dudas sobre técnicas específicas de CV</strong> - Adaptación, experiencia, longitud</li>
+                    <li><strong>Clarificaciones sobre fórmula IMPACT</strong> - Hooks magnéticos, research específico</li>
+                    <li><strong>Estrategias para recomendadores</strong> - Backups, timeline, idioma</li>
+                    <li><strong>Dudas sobre próximos pasos inmediatos</strong> - Priorización, organización, timeline</li>
+                </ul>
+            </div>
+
+            <div class="red-flag">
+                <h3><span class="emoji">🚫</span>Preguntas para CONSULTA PRIVADA (no hoy):</h3>
+                <ul>
+                    <li>Revisión completa de CV/carta (requiere 30+ minutos)</li>
+                    <li>Evaluación detallada de probabilidades para perfil específico</li>
+                    <li>Recomendaciones de becas específicas para tu perfil único</li>
+                    <li>Estrategias de visa y aspectos legales</li>
+                </ul>
+                <p><strong>Para consulta privada:</strong> arianarenatta2024@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- Slide 46: Mensaje Final -->
+        <div class="slide">
+            <h1><span class="emoji">🎓</span>MENSAJE FINAL: Tu Legado Empieza HOY</h1>
+            
+            <div class="highlight">
+                <h2><span class="emoji">💎</span>LA DIFERENCIA Entre Soñar y LOGRAR</h2>
+                <p>Hace 5 años era una estudiante más con sueños grandes y recursos limitados. Hoy he mentorado 360+ becados que estudian en las mejores universidades del mundo.</p>
+                
+                <p><strong>¿La diferencia?</strong> No fue talento extraordinario. Fue <strong>SISTEMA + ACCIÓN CONSISTENTE.</strong></p>
+                
+                <p>El mismo sistema que aprendiste hoy. Las mismas técnicas que acabas de dominar.</p>
+            </div>
+
+            <div class="highlight">
+                <h3><span class="emoji">🌟</span>TU MOMENTO DECISIVO</h3>
+                <p>En este momento, tienes una <strong>VENTAJA INJUSTA</strong> sobre el 95% de aplicantes:</p>
+                <ul>
+                    <li>Conoces la fórmula exacta para CVs que pasan filtros</li>
+                    <li>Tienes la estructura IMPACT para cartas irresistibles</li>
+                    <li>Sabes cómo guiar recomendadores para cartas poderosas</li>
+                    <li>Tienes timeline específico y métricas de progreso</li>
+                </ul>
+                
+                <p><strong>Pregunta crucial:</strong> ¿Vas a usar esta ventaja o la vas a desperdiciar?</p>
+            </div>
+        </div>
+
+        <!-- Slide 47: Efecto Dominó -->
+        <div class="slide">
+            <h1><span class="emoji">🚀</span>EL EFECTO DOMINÓ de tu Decisión</h1>
+            
+            <div class="green-flag">
+                <h3><span class="emoji">✅</span>Si actúas esta semana:</h3>
+                <div class="formula-box">
+                    Documentos listos → Aplicaciones enviadas → Becas ganadas → Vida transformada → Familia impactada → Comunidad beneficiada → País desarrollado
+                </div>
+            </div>
+
+            <div class="red-flag">
+                <h3><span class="emoji">❌</span>Si procrastinas:</h3>
+                <div class="formula-box">
+                    "La próxima semana" → "El próximo mes" → "El próximo año" → Oportunidades perdidas → Sueños postergados → Potencial desperdiciado
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 48: Compromiso Final -->
+        <div class="slide">
+            <h1><span class="emoji">💪</span>COMPROMISO FINAL</h1>
+            
+            <div class="highlight">
+                <h2>Repite conmigo:</h2>
+                <div class="formula-box">
+                    <p><strong>"Esta semana voy a optimizar mi CV usando técnicas específicas aprendidas hoy."</strong></p>
+                    <p><strong>"Esta semana voy a escribir mi introduction magnética usando fórmula IMPACT."</strong></p>
+                    <p><strong>"Esta semana voy a contactar mis recomendadores con package completo."</strong></p>
+                    <p><strong>"Esta semana voy a dar el primer paso real hacia mi beca internacional."</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 49: Tu Futuro YO -->
+        <div class="slide">
+            <h1><span class="emoji">🌍</span>TU FUTURO YO te está ESPERANDO</h1>
+            
+            <div class="highlight">
+                <h3>Imagina por un momento...</h3>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Diciembre 2025</div>
+                    <div>Abres el email: "Congratulations! You have been selected for the [Scholarship Name]..."</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Septiembre 2026</div>
+                    <div>Caminas por el campus de Oxford/Stanford/Cambridge por primera vez como estudiante becado</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2028</div>
+                    <div>Te gradúas con impacto internacional, red global, y herramientas para cambiar tu país</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2030</div>
+                    <div>Lideras proyectos que impactan millones de personas, mentoreas próxima generación de becados</div>
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <strong>Ese futuro NO es fantasía. Es inevitable si tomas las acciones correctas AHORA.</strong>
+            </div>
+        </div>
+
+        <!-- Slide 50: Cierre Final -->
+        <div class="slide intro-slide">
+            <h1><span class="emoji">🏆</span>CIERRE CON PODER</h1>
+            
+            <div class="highlight">
+                <p>Han sido <strong>75 minutos</strong> que pueden cambiar tu vida para siempre.</p>
+                <p><strong>NO</strong> dejes que esta información se quede en tu cabeza. <strong>ÚSALA.</strong></p>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-item">
+                    <div class="stat-number">1 semana</div>
+                    <div class="stat-label">TUS documentos ganadores</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">90 días</div>
+                    <div class="stat-label">TU beca internacional</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1 DECISIÓN</div>
+                    <div class="stat-label">TU vida transformada</div>
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <p><strong>Esa decisión la tomas HOY. AHORA. En este momento.</strong></p>
+                <p><strong>¡Nos vemos el 13 de agosto para la recta final!</strong></p>
+            </div>
+
+            <div class="instructor">
+                <p><span class="emoji">🎓</span><strong>Ariana Renatta</strong></p>
+                <p><em>Mentora de 360+ Becados Internacionales</em></p>
+                <p><em>Tu Aliada en esta Transformación</em></p>
+                <p><strong>"No se trata de ser perfectos. Se trata de ser REALES, ESPECÍFICOS y CONVINCENTES."</strong></p>
+            </div>
+
+            <div class="highlight">
+                <h2><span class="emoji">🚀</span>¡A aplicar se ha dicho!</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Auto-save checkbox states
+        document.addEventListener('change', function(event) {
+            if (event.target.type === 'checkbox') {
+                localStorage.setItem(event.target.closest('.slide').querySelector('h1').textContent + '_' + event.target.nextSibling.textContent, event.target.checked);
+            }
+        });
+
+        // Load checkbox states
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                const key = checkbox.closest('.slide').querySelector('h1').textContent + '_' + checkbox.nextSibling.textContent;
+                const saved = localStorage.getItem(key);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
